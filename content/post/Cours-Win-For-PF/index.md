@@ -86,7 +86,7 @@ Directories referenced: 10
 09: \VOLUME{01dbbb4be20174a6-e8e21249}\WINDOWS\SYSTEM32
 ```
 
-Et pour finir, PECmd donne les DLL que le binaire a besoin pour fonctionner : 
+Et pour finir, PECmd donne les DLL que le binaire a besoin pour fonctionner, ce qui nous permet de voir si une DLL est +/- legit : 
 
 ```Powershell
 Files referenced: 34
@@ -154,6 +154,8 @@ Options:
   -?, -h, --help   Show help and usage information
   --version        Show version information
 ```
+
+Ici je parle de PECmd, car c'est l'un des tools les plus connu et celui avec lequel je me sens le plus à l'aise, mais il existe d'autre outils, comme `WinPrefetchView` par exemple. 
 
 ## Activation et Désactivation 
 
