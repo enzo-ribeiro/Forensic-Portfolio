@@ -32,8 +32,8 @@ Dans la suite de cet article, nous verrons comment les collecter, les parser et 
 ## Investigation avec les Prefetch File
 
 Pour commencer a investiguer il faut princiaplement une machine sous windows (si possible qui a déjà fonctionné pour des artefacts plus concret, mais pas obligatoirement), .NET v10 et PECmd : 
-.NET v10 : [Download](https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.exe)
-PECmd : [Download](https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.exe)
+ - .NET v10 : [Download](https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.exe)
+ - PECmd : [Download](https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.exe)
 
 PECmd est un tools de la suite `EZTools` développé par Eric Zimmermann, un instructeur de l'oranisme `SANS`. PECmd sert de "Viewer" pour le fichier `Prefetch`. Voyons en cas partique ce que nous donnes cet outils : 
 en me rendant dans le chemin `C:/Windows/Prefetch` je vois ça 
