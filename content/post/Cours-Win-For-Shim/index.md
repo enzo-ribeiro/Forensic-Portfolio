@@ -1,7 +1,7 @@
 +++
 author = "Enzo"
 title = "Windows Forensic - ShimCache"
-date = "2026-12-06"
+date = "2026-12-15"
 categories = [
     "Blue Team"
 ]

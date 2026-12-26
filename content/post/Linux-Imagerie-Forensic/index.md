@@ -59,7 +59,7 @@ Ou encore plus d'info comme l'UUID avec ``sudo blkid /dev/loop11``
 ## Création de l'image
 Dans cet exercice nous allons utiliser l'outil ``dc3dd``, une amélioration de la commande ``dd``. 
 
-### Résumé clair des outils d’imagerie / récupération (version courte)
+### Résumé clair des outils d’imagerie / récupération
 
 - **`dd`**  
     Utilitaire Unix standard pour copier et convertir des fichiers/flux. Souvent utilisé pour créer des images brutes de disques (`raw`), cloner des partitions ou écrire des images sur des périphériques. Simple, disponible partout, mais sans protections ni vérifications intégrées.
@@ -106,18 +106,18 @@ pour le disque que nous avons "cloné" : ``sudo md5sum /dev/loop11``
 
 - **Imagerie à distance**  
     Acquisition d’une image via le **réseau**, sans accès physique direct à la machine.  
-    🔹 Utile dans les enquêtes où la machine est éloignée ou doit rester en service.  
-    🔹 Exemples : récupération sur un serveur distant, forensic à distance via SSH ou outils spécialisés.
+    - Utile dans les enquêtes où la machine est éloignée ou doit rester en service.  
+    - Exemples : récupération sur un serveur distant, forensic à distance via SSH ou outils spécialisés.
     
 - **Images USB**  
     Création d’une image complète du **contenu d’une clé USB** (ou tout autre périphérique amovible).  
-    🔹 Permet de conserver une copie exacte (secteur par secteur).  
-    🔹 Utile pour l’analyse forensique, la sauvegarde ou la duplication d’USB bootables.
+    - Permet de conserver une copie exacte (secteur par secteur).  
+    - Utile pour l’analyse forensique, la sauvegarde ou la duplication d’USB bootables.
     
 - **Images Docker**  
     Snapshot du **système de fichiers et de la configuration d’un conteneur Docker**.  
-    🔹 Pas une image disque classique, mais une image logicielle qui capture l’état et les dépendances d’un conteneur.  
-    🔹 Utile pour figer l’environnement d’exécution d’une application et la partager/rejouer à l’identique.
+    - Pas une image disque classique, mais une image logicielle qui capture l’état et les dépendances d’un conteneur.  
+    - Utile pour figer l’environnement d’exécution d’une application et la partager/rejouer à l’identique.
 
 Pour continuer l'exercice nous allons monté notre image ``example1.img`` avec la commande ``mount``, pour commencer le montage de cette image nous allons créer un point de montage dans ``/mnt/`` avec la commande ``sudo mkdir -p /mnt/example1``. 
 ![](Pasted-image-20251001103436.png)
@@ -140,6 +140,7 @@ loop4     7:4    0    1G  0 loop
 xvda    202:0    0   40G  0 disk 
 └─xvda1 202:1    0   40G  0 part /
 xvdh    202:112  0    1G  0 disk 
+
 practical@ip-10-10-82-246:~$ sudo dc3dd if=/dev/loop4 of=loop4.img log=imaging_loop4.txt
 
 dc3dd 7.2.646 started at 2025-10-01 09:07:30 +0000
@@ -170,12 +171,15 @@ drwx------ 2 practical practical 4.0K Jul 15  2024 .cache
 -rw-r--r-- 1 practical practical    0 Jul 15  2024 .sudo_as_admin_successful
 -rw-r--r-- 1 root      root       501 Oct  1 09:07 imaging_loop4.txt
 -rw-r--r-- 1 root      root      1.0G Oct  1 09:07 loop4.img
+
 practical@ip-10-10-82-246:~$ sudo md5sum loop4.img 
 1fab86e499934dda789c9c4aaf27101d  loop4.img
+
 practical@ip-10-10-82-246:~$ sudo mkdir -p /mnt/loop4
 practical@ip-10-10-82-246:~$ sudo mount -o loop loop4.img /mnt/loop4
 practical@ip-10-10-82-246:~$ ls /mnt/loop4/
 flag.txt  lost+found  testpractical01  testpractical02  testpractical03  testpractical04  testpractical05
+
 practical@ip-10-10-82-246:~$ cat /mnt/loop4/flag.txt 
 THM{well-done-imaginggggggg}
 ```
